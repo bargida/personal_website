@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - License Plate AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <main class="container login-container">
+        <header>
+            <h1>License <span>Plate AI</span></h1>
+            <p>Secure access to the detection portal.</p>
+        </header>
+
+        <section class="glass-panel login-panel">
+            <h2 style="text-align: center; margin-bottom: 25px;">Welcome Back</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                
+                <div id="login-error" class="login-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Invalid credentials</span>
+                </div>
+
+                <button type="submit" class="primary-btn login-btn" id="login-btn">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div style="text-align: center; margin: 20px 0;">
+                    <span style="color: var(--text-light);">or</span>
+                </div>
+                
+                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <div id="g_id_onload"
+                        data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                        data-context="signin"
+                        data-ux_mode="popup"
+                        data-callback="handleGoogleCredentialResponse"
+                        data-auto_prompt="false">
+                    </div>
+
+                    <div class="g_id_signin"
+                        data-type="standard"
+                        data-shape="rectangular"
+                        data-theme="outline"
+                        data-text="signin_with"
+                        data-size="large"
+                        data-logo_alignment="left">
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <p style="color: var(--text-light); font-size: 0.9rem;">
+                        Don't have an account? <a href="/register.html" style="color: var(--primary-color); text-decoration: none; font-weight: 500;">Register Free</a>
+                    </p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - License Plate AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <main class="container login-container">
+        <header>
+            <h1>License <span>Plate AI</span></h1>
+            <p>Create an account to access the detection portal.</p>
+        </header>
+
+        <section class="glass-panel login-panel">
+            <h2 style="text-align: center; margin-bottom: 25px;">Create Account</h2>
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="username" placeholder="Choose a username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Create a strong password" required>
+                    </div>
+                </div>
+                
+                <div id="register-error" class="login-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Registration failed</span>
+                </div>
+
+                <div id="register-success" class="login-error hidden" style="background: rgba(39, 174, 96, 0.1); border-color: rgba(39, 174, 96, 0.3); color: #2ecc71;">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Account created! Redirecting to login...</span>
+                </div>
+
+                <button type="submit" class="primary-btn login-btn" id="register-btn">
+                    Register <i class="fa-solid fa-user-plus"></i>
+                </button>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <span style="color: var(--text-light);">or</span>
+                </div>
+                
+                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <div id="g_id_onload"
+                        data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                        data-context="signup"
+                        data-ux_mode="popup"
+                        data-callback="handleGoogleCredentialResponse"
+                        data-auto_prompt="false">
+                    </div>
+
+                    <div class="g_id_signin"
+                        data-type="standard"
+                        data-shape="rectangular"
+                        data-theme="outline"
+                        data-text="signup_with"
+                        data-size="large"
+                        data-logo_alignment="left">
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--text-muted);">
+                    Already have an account? <a href="/login.html" style="color: var(--primary-light); text-decoration: none; font-weight: 500;">Sign in here</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="register.js"></script>
+</body>
+</html>

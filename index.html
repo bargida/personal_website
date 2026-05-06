@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car License Plate Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <main class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div>
+                <h1>License <span>Plate AI</span></h1>
+                <p>Upload a vehicle image to detect license plates automatically.</p>
+            </div>
+            <nav class="nav-links" style="display: flex; gap: 20px; align-items: center;">
+                <a href="/index.html" class="nav-link" style="color: var(--primary-light); border-bottom: 2px solid var(--primary-light); text-decoration: none; font-weight: 500;"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="/history.html" class="nav-link" style="color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s;"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+                <button id="logout-btn" class="secondary-btn" style="padding: 8px 15px; font-size: 0.9rem;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </nav>
+        </header>
+
+        <section class="upload-section glass-panel">
+            <div id="drop-area" class="drop-area">
+                <input type="file" id="fileElem" accept="image/*" class="visually-hidden">
+                <label class="upload-label" for="fileElem">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <span class="upload-text">Drag & drop your image here</span>
+                    <span class="upload-subtext">or click to browse from your device</span>
+                </label>
+            </div>
+            
+            <div id="preview-container" class="preview-container hidden">
+                <div class="image-wrapper">
+                    <img id="preview-image" src="" alt="Preview">
+                    <div id="scan-line" class="scan-line hidden"></div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="detect-btn" class="primary-btn">
+                        <i class="fa-solid fa-microchip"></i> Detect Plate
+                    </button>
+                    <button id="reset-btn" class="secondary-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <div id="result-container" class="result-container hidden">
+                <div class="result-header">
+                    <h3>Detection Result</h3>
+                    <div class="status-badge success"><i class="fa-solid fa-check"></i> Success</div>
+                </div>
+                <div class="image-wrapper">
+                    <img id="result-image" src="" alt="Detection Result">
+                </div>
+                <div class="detected-text-display" id="detected-text-container" style="margin-top: 15px; font-size: 1.1rem; font-weight: 500; text-align: center; display: none;">
+                    Detection Details: <br/><span id="detected-text" style="color: var(--primary-light); white-space: pre-line;"></span>
+                </div>
+                <button id="new-scan-btn" class="secondary-btn margin-top">
+                    Scan Another Image
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

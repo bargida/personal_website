@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+ultralytics
+opencv-python-headless
+bcrypt
+python-jose[cryptography]
+sqlalchemy
+easyocr
+google-auth
